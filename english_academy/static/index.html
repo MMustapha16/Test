@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="English Academy, un parcours d'anglais adaptatif de A1 à C1.">
+  <title>English Academy</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <section id="auth-view" class="auth-view">
+    <div class="auth-card">
+      <div class="brand-mark">EA</div>
+      <p class="eyebrow">Ton professeur particulier d'anglais</p>
+      <h1>Apprends l'anglais de A1 à C1.</h1>
+      <p class="muted">Reading, Writing et Speaking avancent ensemble, avec un parcours adapté à tes résultats.</p>
+      <div class="auth-tabs" role="tablist">
+        <button id="login-tab" class="active" type="button">Connexion</button>
+        <button id="register-tab" type="button">Créer un compte</button>
+      </div>
+      <form id="auth-form" class="stack">
+        <label>E-mail<input id="auth-email" type="email" autocomplete="email" required></label>
+        <label>Mot de passe<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <button id="auth-submit" class="primary" type="submit">Se connecter</button>
+      </form>
+      <p id="auth-error" class="error hidden"></p>
+      <p class="fine-print">Tes données sont enregistrées dans ton compte et tu peux reprendre où tu t'es arrêté.</p>
+    </div>
+  </section>
+
+  <div id="app-view" class="app-view hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">EA</span><span>English Academy</span></div>
+      <nav id="main-nav" class="nav">
+        <button class="active" data-view="dashboard" type="button">Accueil</button>
+        <button data-view="placement" type="button">Test de niveau</button>
+        <button data-view="reading" type="button">Reading</button>
+        <button data-view="writing" type="button">Writing</button>
+        <button data-view="speaking" type="button">Speaking</button>
+        <button data-view="reviews" type="button">Révisions</button>
+        <button data-view="progress" type="button">Progression</button>
+        <button data-view="vocabulary" type="button">Vocabulaire</button>
+        <button data-view="settings" type="button">Paramètres</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span id="nav-level" class="level-pill">A1</span>
+        <button id="logout-button" class="link-button" type="button">Déconnexion</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Ton espace d'apprentissage</p>
+          <h1 id="page-title">Bonjour !</h1>
+        </div>
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Changer de thème">◐</button>
+      </header>
+
+      <section id="view-dashboard" class="view">
+        <div class="stats-grid">
+          <article class="card stat-card"><span>Niveau général</span><strong id="stat-general">A1</strong><small id="stat-general-detail">Commence par le test de positionnement</small></article>
+          <article class="card stat-card"><span>Leçons terminées</span><strong id="stat-lessons">0</strong><small>sur 10 leçons</small></article>
+          <article class="card stat-card"><span>Mots appris</span><strong id="stat-words">0</strong><small>vocabulaire sauvegardé</small></article>
+          <article class="card stat-card"><span>Taux de réussite</span><strong id="stat-rate">0 %</strong><small id="stat-time">0 min d'apprentissage</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="card">
+            <div class="card-heading"><h2>Tes compétences</h2><span class="muted">CECRL</span></div>
+            <div id="skill-bars" class="skill-bars"></div>
+            <button id="dashboard-placement" class="secondary" type="button">Refaire le test de niveau</button>
+          </article>
+          <article class="card accent-card">
+            <p class="eyebrow">Prochaine étape</p>
+            <h2 id="next-lesson-title">Ta première leçon</h2>
+            <p id="next-lesson-info" class="muted"></p>
+            <button id="start-lesson" class="primary" type="button">Commencer le parcours</button>
+          </article>
+        </div>
+        <article class="card">
+          <div class="card-heading"><h2>Révisions à faire</h2><span id="due-reviews" class="level-pill">0</span></div>
+          <p class="muted">La répétition espacée réutilise tes mots et tes difficultés dans de nouveaux contextes.</p>
+          <button class="secondary" data-view="reviews" type="button">Ouvrir mes révisions</button>
+        </article>
+      </section>
+
+      <section id="view-placement" class="view hidden">
+        <div class="section-heading"><div><p class="eyebrow">Évaluation automatique</p><h2>Test de positionnement</h2></div><span class="level-pill">A1 → C1</span></div>
+        <p class="muted">Réponds sans tricher : le niveau monte seulement si tes résultats le justifient. Les questions orales peuvent être lues avec la synthèse vocale du navigateur.</p>
+        <form id="placement-form" class="stack">
+          <div id="placement-questions" class="question-list"></div>
+          <button class="primary" type="submit">Analyser mes réponses</button>
+        </form>
+        <div id="placement-result" class="result hidden"></div>
+      </section>
+
+      <section id="view-lesson" class="view hidden">
+        <div class="section-heading"><div><p id="lesson-theme" class="eyebrow"></p><h2 id="lesson-title"></h2></div><span id="lesson-level" class="level-pill"></span></div>
+        <div class="lesson-tabs" role="tablist">
+          <button data-skill="reading" class="active" type="button">1. Reading</button>
+          <button data-skill="writing" type="button">2. Writing</button>
+          <button data-skill="speaking" type="button">3. Speaking</button>
+        </div>
+        <article id="reading-panel" class="card lesson-panel">
+          <h3>Lecture guidée</h3>
+          <p id="reading-text" class="reading-text"></p>
+          <div id="reading-vocab" class="vocab-chips"></div>
+          <form id="reading-form" class="stack">
+            <div id="reading-questions" class="question-list"></div>
+            <button class="primary" type="submit">Valider ma lecture</button>
+          </form>
+          <div id="reading-result" class="result hidden"></div>
+        </article>
+        <article id="writing-panel" class="card lesson-panel hidden">
+          <h3>Écriture liée au texte</h3>
+          <p id="writing-prompt"></p>
+          <label>Ta production en anglais<textarea id="writing-text" rows="8" placeholder="Écris ici..."></textarea></label>
+          <button id="writing-submit" class="primary" type="button">Faire corriger mon texte</button>
+          <div id="writing-result" class="result hidden"></div>
+        </article>
+        <article id="speaking-panel" class="card lesson-panel hidden">
+          <h3>Expression orale</h3>
+          <p id="speaking-prompt"></p>
+          <div class="speaking-controls">
+            <button id="speak-record" class="secondary" type="button">● Parler</button>
+            <button id="speak-stop" class="secondary" type="button" disabled>■ Arrêter</button>
+            <span id="speech-status" class="muted">La reconnaissance vocale dépend de ton navigateur.</span>
+          </div>
+          <label>Transcription<textarea id="speaking-transcript" rows="5" placeholder="Ta transcription apparaîtra ici ; tu peux aussi la saisir."></textarea></label>
+          <button id="speaking-submit" class="primary" type="button">Analyser mon expression orale</button>
+          <div id="speaking-result" class="result hidden"></div>
+          <div class="coach-box">
+            <h3>Discuter avec le coach</h3>
+            <div id="coach-messages" class="coach-messages"><p class="muted">Le coach joue un interlocuteur anglophone et adapte ses questions.</p></div>
+            <form id="coach-form" class="inline-form"><input id="coach-input" type="text" placeholder="Dis quelque chose en anglais..." required><button class="secondary" type="submit">Envoyer</button></form>
+          </div>
+        </article>
+        <div class="lesson-footer"><button id="next-lesson" class="secondary" type="button">Voir la leçon suivante</button></div>
+      </section>
+
+      <section id="view-reviews" class="view hidden">
+        <div class="section-heading"><div><p class="eyebrow">Répétition espacée</p><h2>Révisions intelligentes</h2></div><span id="reviews-count" class="level-pill">0</span></div>
+        <p class="muted">Les mots, règles et phrases mal maîtrisés reviennent au bon moment.</p>
+        <div id="reviews-empty" class="card empty-state">Aucune révision pour le moment. Termine une leçon pour enrichir ton vocabulaire.</div>
+        <article id="review-card" class="card hidden">
+          <p id="review-type" class="eyebrow"></p>
+          <h2 id="review-prompt"></h2>
+          <button id="show-answer" class="secondary" type="button">Afficher la réponse</button>
+          <p id="review-answer" class="answer hidden"></p>
+          <div class="review-actions"><button id="review-correct" class="primary" type="button">Je savais</button><button id="review-incorrect" class="secondary" type="button">À revoir</button></div>
+        </article>
+      </section>
+
+      <section id="view-progress" class="view hidden">
+        <div class="section-heading"><div><p class="eyebrow">Suivi personnel</p><h2>Ta progression</h2></div></div>
+        <div id="progress-stats" class="stats-grid"></div>
+        <div class="dashboard-grid">
+          <article class="card"><h3>Points forts</h3><div id="progress-strengths"></div></article>
+          <article class="card"><h3>Points à travailler</h3><div id="progress-weaknesses"></div></article>
+        </div>
+        <article class="card"><h3>Évolution des compétences</h3><svg id="progress-chart" class="chart" viewBox="0 0 600 220" role="img" aria-label="Graphique de progression"></svg><div id="history-list" class="muted"></div></article>
+      </section>
+
+      <section id="view-vocabulary" class="view hidden">
+        <div class="section-heading"><div><p class="eyebrow">Ta mémoire de mots</p><h2>Vocabulaire</h2></div><span id="vocabulary-count" class="level-pill">0</span></div>
+        <div id="vocabulary-list" class="vocabulary-list"></div>
+      </section>
+
+      <section id="view-settings" class="view hidden">
+        <div class="section-heading"><div><p class="eyebrow">Ton compte</p><h2>Paramètres</h2></div></div>
+        <article class="card settings-card">
+          <form id="settings-form" class="stack">
+            <label>Thème<select id="settings-theme"><option value="light">Clair</option><option value="dark">Sombre</option></select></label>
+            <label>Objectif journalier (minutes)<input id="settings-goal" type="number" min="5" max="200" required></label>
+            <button class="primary" type="submit">Enregistrer les paramètres</button>
+          </form>
+        </article>
+        <article class="card"><h3>Données et reprise</h3><p class="muted">Tes niveaux, réponses, corrections et révisions sont sauvegardés automatiquement dans ta base de données.</p><button id="settings-logout" class="secondary" type="button">Se déconnecter</button></article>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
