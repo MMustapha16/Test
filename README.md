@@ -1,6 +1,6 @@
 # Simulation de robot humanoïde
 
-Simulation Python avec PyBullet d’un robot humanoïde. Le modèle fourni avec PyBullet est redimensionné à environ 1,94 m, placé sur un plan et animé par des moteurs d’articulation. La base est fixe pour garder la démo stable.
+Simulation Python avec PyBullet d’un robot humanoïde. Le robot a une base libre et reste debout grâce à un contrôleur PD stable des articulations.
 
 ## Installation
 
@@ -19,7 +19,7 @@ python simulation.py
 Pour une exécution sans interface graphique :
 
 ```bash
-python simulation.py --headless --steps 600
+python simulation.py --headless --steps 6000
 ```
 
 ## Tests
